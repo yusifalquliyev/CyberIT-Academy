@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Python kod redaktoru | {{ SITE.name }}{% endblock %}
+{% block desc %}Brauzerdə Python yaz və dərhal işlət. Heç nə qurmağa ehtiyac yoxdur, pulsuzdur.{% endblock %}
+{% block content %}
+<section class="section narrow">
+    <h2>Python kod redaktoru</h2>
+    <p class="muted" style="margin:-14px 0 24px">Kodu yaz və <b>Ctrl+Enter</b> ilə işlət. Kod yalnız sənin brauzerində işləyir, heç yerə göndərilmir.</p>
+    <div class="pg-top">
+        <label class="muted" for="pg-examples">Nümunə:</label>
+        <select id="pg-examples">{% for e in examples %}<option value="{{ forloop.counter0 }}">{{ e.title }}</option>{% endfor %}</select>
+    </div>
+    <div class="py-box">
+        <div class="py-bar"><span>main.py</span><button type="button" class="py-run" id="pg-run">▶ İşlət</button></div>
+        <textarea class="py-ed pg-ed" id="pg-editor" spellcheck="false"></textarea>
+        <div class="py-out" id="pg-out">Çıxış burada görünəcək.</div>
+    </div>
+    {{ examples|json_script:"pg-data" }}
+    <div class="cta-box" style="margin-top:50px;padding:40px">
+        <h2>Python-u sıfırdan öyrən</h2>
+        <p>Dərslərdəki kod nümunələrini də birbaşa dərsin içində dəyişdirib işlədə bilərsən.</p>
+        <a href="{% url 'section' 'python' %}" class="btn">Python bölməsinə keç</a>
+    </div>
+</section>
+{% endblock %}

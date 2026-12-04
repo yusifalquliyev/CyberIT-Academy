@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Gizlilik siyasəti | {{ SITE.name }}{% endblock %}
+{% block content %}
+<section class="section narrow legal">
+    <h2>Gizlilik siyasəti</h2>
+    <p class="muted">Son yenilənmə: 30 noyabr 2026</p>
+    <h3>1. Biz kimik</h3>
+    <p>{{ SITE.name }} kibertəhlükəsizlik, İT və Python üzrə onlayn təhsil saytıdır. Bu səhifə şəxsi məlumatlarının necə istifadə olunduğunu izah edir.</p>
+    <h3>2. Hansı məlumatları toplayırıq</h3>
+    <ul>
+        <li><b>Hesab:</b> istifadəçi adı, e-poçt ünvanı və parol. Parol açıq şəkildə saxlanmır, yalnız şifrələnmiş (hash) formada.</li>
+        <li><b>Fəaliyyət:</b> tamamladığın dərslər, laboratoriya tapşırıqları və qazandığın xallar.</li>
+        <li><b>Sifarişlər:</b> premium sifarişinin planı, məbləği, kodu və statusu.</li>
+        <li><b>Abunə:</b> yeniliklərə abunə olsan, e-poçt ünvanın.</li>
+        <li><b>Texniki:</b> giriş sessiyası və təhlükəsizlik üçün zəruri cookie fayllar.</li>
+    </ul>
+    <h3>3. Nə üçün istifadə edirik</h3>
+    <p>Hesabını idarə etmək, irəliləyişini göstərmək, premium girişi vermək, parol bərpası göndərmək və yalnız abunə olsan yeniliklər göndərmək üçün. Məlumatını satmırıq.</p>
+    <h3>4. Ödəniş və kart məlumatları</h3>
+    <p>Saytımız kart nömrəsi, CVV və ya bank parolu <b>toplamır və saxlamır</b>. Ödəniş Telegram vasitəsilə razılaşdırılır. Heç vaxt CVV və ya bank SMS kodunu bizə göndərmə.</p>
+    <h3>5. Cookie fayllar</h3>
+    <p>Yalnız zəruri cookie-lərdən istifadə edirik (giriş sessiyası və CSRF təhlükəsizliyi). Reklam və izləmə cookie-ləri yoxdur.</p>
+    <h3>6. Üçüncü tərəf xidmətlər</h3>
+    <ul>
+        <li><b>Google Fonts:</b> şriftlər Google serverlərindən yüklənir.</li>
+        <li><b>jsDelivr:</b> brauzerdə Python redaktoru (Pyodide) bu şəbəkədən yüklənir.</li>
+        <li><b>Telegram:</b> əlaqə və ödəniş yazışmaları üçün.</li>
+        <li><b>E-poçt provayderi:</b> parol bərpası məktubları üçün.</li>
+    </ul>
+    <p>Bu xidmətlər sənin IP ünvanını görə bilər. Onların öz siyasətləri var.</p>
+    <h3>7. Saxlama müddəti</h3>
+    <p>Məlumatlar hesabın aktiv olduğu müddətdə saxlanılır. Hesabın silinməsini istəsən, məlumatların silinir.</p>
+    <h3>8. Hüquqların</h3>
+    <p>Məlumatlarına baxmağı, düzəltməyi və ya hesabını silməyi istəyə bilərsən. Bunun üçün aşağıdakı əlaqə vasitələri ilə yaz.</p>
+    <h3>9. Təhlükəsizlik</h3>
+    <p>Parollar hash ilə saxlanılır, saytda təhlükəsiz bağlantı (HTTPS) istifadə olunur. Heç bir sistem tam təhlükəsiz deyil, ona görə güclü və fərqli parol seçməyi tövsiyə edirik.</p>
+    <h3>10. Dəyişikliklər</h3>
+    <p>Bu siyasət yenilənə bilər. Əsas dəyişikliklər bu səhifədə tarixlə göstəriləcək.</p>
+    <h3>11. Əlaqə</h3>
+    <p>Suallar üçün <a href="{% url 'contact' %}">Əlaqə</a> səhifəsinə bax.</p>
+</section>
+{% endblock %}

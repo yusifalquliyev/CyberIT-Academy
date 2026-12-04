@@ -1,7 +1,9 @@
-﻿{% extends "base.html" %}
-{% block title %}Link göndərildi{% endblock %}
+{% extends "base.html" %}
+{% block title %}Link göndərildi | {{ SITE.name }}{% endblock %}
 {% block content %}
-<h2>E-poçtunu yoxla</h2>
-<p>Parol bərpası üçün link göndərildi.</p>
-<a href="{% url 'login' %}">Girişə qayıt</a>
+<section class="auth">
+    <h2>E-poçtunu yoxla</h2>
+    <p class="muted">Bu ünvanla hesab varsa, parol bərpası üçün link göndərildi. Məktub gəlmirsə, spam qovluğuna bax.</p>
+    <p class="muted"><a href="{% url 'login' %}">← Girişə qayıt</a></p>
+</section>
 {% endblock %}

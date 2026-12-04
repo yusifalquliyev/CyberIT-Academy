@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}{{ p.title }} | {{ SITE.name }}{% endblock %}
+{% block desc %}{{ p.tagline }}{% endblock %}
+{% block content %}
+<div class="acc-{{ p.accent }}">
+    <header class="sec-hero">
+        <p class="crumb"><a href="{% url 'paths' %}">Yollar</a></p>
+        <div class="sec-icon big">{{ p.icon }}</div>
+        <h1>{{ p.title }}</h1>
+        <p class="muted">{{ p.tagline }}</p>
+        {% if user.is_authenticated %}<progress class="bar" value="{{ pct }}" max="100" style="max-width:420px"></progress><small class="muted">{{ pct }}% tamamlanıb</small>{% endif %}
+    </header>
+    <section class="section narrow">
+        <div class="timeline">
+            {% for r in rows %}
+            {% if r.new_stage %}<div class="stage">{{ r.step.get_stage_display }} səviyyə</div>{% endif %}
+            <div class="node {{ r.status }}" data-n="{{ forloop.counter }}">
+                <h3>{{ r.step.title }}{% if r.locked %} 🔒{% endif %}</h3>
+                <p>{{ r.step.text }}</p>
+                {% if r.step.course %}
+                    <a class="btn" href="{% url 'course_detail' r.step.course.slug %}">{% if r.pct %}Davam et ({{ r.pct }}%){% else %}Başla{% endif %}</a>
+                {% elif r.step.link %}
+                    <a class="btn" href="{{ r.step.link }}">{{ r.step.link_label|default:"Keç" }}</a>
+                {% endif %}
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+</div>
+{% endblock %}

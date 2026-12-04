@@ -1,6 +1,9 @@
-﻿{% extends "base.html" %}
-{% block title %}Parol dəyişdi{% endblock %}
+{% extends "base.html" %}
+{% block title %}Parol dəyişdi | {{ SITE.name }}{% endblock %}
 {% block content %}
-<h2>Parolun dəyişdirildi!</h2>
-<a href="{% url 'login' %}">Giriş et</a>
+<section class="auth">
+    <h2>Parolun dəyişdirildi ✔</h2>
+    <p class="muted">İndi yeni parolla daxil ola bilərsən.</p>
+    <p><a class="btn" href="{% url 'login' %}">Giriş et</a></p>
+</section>
 {% endblock %}

@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Otaqlar | {{ SITE.name }}{% endblock %}
+{% block desc %}Praktiki otaqlar: tapşırıqları oxu, sualları cavabla, XP qazan və səviyyə yüksəlt.{% endblock %}
+{% block content %}
+<header class="page-hero">
+    <h1>Praktiki <span>otaqlar</span></h1>
+    <p>Hər otaqda tapşırıqlar və suallar var. Cavabı tap, XP qazan, səviyyəni yüksəlt.</p>
+</header>
+<section class="section" style="padding-top:20px">
+    <div class="chips" style="margin-bottom:10px">
+        <a href="{% url 'rooms' %}"><span>Hamısı</span></a>
+        {% for k, v in cats %}<a href="?cat={{ k }}{% if diff %}&diff={{ diff }}{% endif %}"><span>{{ v }}</span></a>{% endfor %}
+    </div>
+    <div class="chips" style="margin-bottom:28px">
+        {% for k, v in diffs %}<a href="?diff={{ k }}{% if cat %}&cat={{ cat }}{% endif %}"><span>{{ v }}</span></a>{% endfor %}
+    </div>
+    <div class="room-grid">
+        {% for i in items %}{% with r=i.r %}
+        <a class="room-card" href="{% url 'room' r.slug %}">
+            <div class="room-top"><span class="room-ico">{{ r.icon }}</span><span class="badge diff-{{ r.difficulty }}">{{ r.get_difficulty_display }}</span></div>
+            <h3>{{ r.title }}</h3>
+            <p class="muted">{{ r.summary }}</p>
+            <div class="room-meta"><span>⏱ {{ r.minutes }} dəq</span><span>{{ i.total }} sual</span><span class="xp">{{ r.total_xp }} XP</span>{% if r.is_premium %}<span class="badge pro">★ Premium</span>{% endif %}</div>
+            {% if user.is_authenticated and i.n %}<progress class="bar" value="{{ i.pct }}" max="100"></progress><small class="muted">{{ i.n }}/{{ i.total }} sual</small>{% endif %}
+        </a>
+        {% endwith %}{% empty %}<p class="muted">Bu filtrə uyğun otaq yoxdur.</p>{% endfor %}
+    </div>
+</section>
+{% endblock %}

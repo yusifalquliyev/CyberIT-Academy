@@ -1,12 +1,10 @@
-﻿{% extends "base.html" %}
-{% block title %}Parolu unutdum{% endblock %}
+{% extends "base.html" %}
+{% block title %}Parolu unutdum | {{ SITE.name }}{% endblock %}
 {% block content %}
-<h2>Parolu bərpa et</h2>
-<p>E-poçt ünvanını daxil et.</p>
-<form method="post">
-{% csrf_token %}
-{{ form.as_p }}
-<button type="submit">Link göndər</button>
-</form>
-<a href="{% url 'login' %}">Girişə qayıt</a>
+<section class="auth">
+    <h2>Parolu bərpa et</h2>
+    <p class="muted">Qeydiyyat zamanı yazdığın e-poçt ünvanını daxil et. Parol təyin etmək üçün link göndərəcəyik.</p>
+    <form method="post">{% csrf_token %}{{ form.as_p }}<button class="btn" type="submit">Link göndər</button></form>
+    <p class="muted"><a href="{% url 'login' %}">← Girişə qayıt</a></p>
+</section>
 {% endblock %}

@@ -1,12 +1,13 @@
-﻿{% extends "base.html" %}
-{% block title %}Giriş | CyberIT Academy{% endblock %}
+{% extends "base.html" %}
+{% block title %}Giriş{% endblock %}
 {% block content %}
-<h2>Hesaba daxil ol</h2>
-<form method="post">
-    {% csrf_token %}
-    {{ form.as_p }}
-    <button type="submit">Daxil ol</button>
-</form>
-<p><a href="{% url 'password_reset' %}">Parolu unutdum?</a></p>
-<p>Hesabın yoxdur? <a href="{% url 'register' %}">Qeydiyyat</a></p>
+<section class="auth">
+    <h2>Giriş</h2>
+    <form method="post">{% csrf_token %}
+        {{ form.as_p }}
+        <button class="btn" type="submit">Daxil ol</button>
+    </form>
+    <p class="muted"><a href="{% url 'password_reset' %}">Parolu unutdum?</a></p>
+    <p class="muted">Hesabın yoxdur? <a href="{% url 'register' %}">Qeydiyyat</a></p>
+</section>
 {% endblock %}

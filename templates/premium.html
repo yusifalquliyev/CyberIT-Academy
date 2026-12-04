@@ -1,32 +1,54 @@
 {% extends "base.html" %}
-{% block title %}Premium | CyberIT Academy{% endblock %}
+{% block title %}Premium | {{ SITE.name }}{% endblock %}
+{% block desc %}Premium ilə irəli səviyyə kurslara, layihə əsaslı dərslərə və premium laboratoriya tapşırıqlarına çıxış əldə et.{% endblock %}
 {% block content %}
-<section class="section">
-    <h2>Planlar</h2>
+<header class="page-hero">
+    <h1>Premium ilə <span>sürətlən</span></h1>
+    <p>Pulsuz başla. Daha dərin kurslar, premium tapşırıqlar və peşəkar materiallar üçün yüksəl. Ödəniş kartla, bir neçə saniyəyə.</p>
+</header>
+<section class="section" style="padding-top:20px">
     {% if is_premium %}<p class="notice">Premium hesabın aktivdir. Bütün kurslara çıxışın var. 🎉</p>{% endif %}
-    <div class="plans">
+    <div class="plans three">
         <div class="plan">
             <h3>Pulsuz</h3>
             <div class="price">0 AZN</div>
-            <ul>
-                <li>Bütün pulsuz kurslar</li>
-                <li>Başlanğıc səviyyə dərslər</li>
-                <li>Kod nümunələri</li>
-            </ul>
+            <ul><li>Bütün pulsuz kurslar</li><li>Pulsuz laboratoriya tapşırıqları</li><li>Python kod redaktoru</li><li>İrəliləyiş izləmə</li></ul>
             <a href="{% url 'register' %}" class="btn ghost">Qeydiyyatdan keç</a>
         </div>
+        <div class="plan alt">
+            <h3>Premium aylıq</h3>
+            <div class="price">{{ SITE.price_month }} AZN <small>/ ay</small></div>
+            <ul><li>Bütün premium kurslar</li><li>Premium laboratoriya tapşırıqları</li><li>Layihə əsaslı dərslər</li><li>Hər ay yenilə, öhdəlik yoxdur</li></ul>
+            <a href="{% url 'checkout' 'month' %}" class="btn ghost">{% if PAY_MODE == 'manual' %}💬 Telegram ilə al{% else %}💳 Kartla al{% endif %}</a>
+        </div>
         <div class="plan pro">
-            <h3>Premium</h3>
-            <div class="price">12 AZN <small>/ ay</small></div>
-            <ul>
-                <li>Bütün premium kurslar</li>
-                <li>Layihə əsaslı dərslər</li>
-                <li>Tapşırıq həlləri</li>
-                <li>Sertifikat</li>
-            </ul>
-            {# Aşağıdakı linkdə öz Telegram/WhatsApp ünvanını yaz #}
-            <a href="https://t.me/SENIN_ISTIFADECI_ADIN" class="btn">Premium al</a>
+            <h3>Premium illik</h3>
+            <div class="price">{{ SITE.price_year }} AZN <small>/ il</small></div>
+            <p class="save">İldə {{ save }} AZN qənaət</p>
+            <ul><li>Aylıq planın bütün imkanları</li><li>Yeni kurslara erkən çıxış</li><li>Ən sərfəli seçim</li></ul>
+            <a href="{% url 'checkout' 'year' %}" class="btn">{% if PAY_MODE == 'manual' %}💬 Telegram ilə al{% else %}💳 Kartla al{% endif %}</a>
         </div>
     </div>
+</section>
+<section class="section">
+    <h2>Necə işləyir?</h2>
+    <div class="steps">
+        {% if PAY_MODE == 'manual' %}
+        <div class="step"><h3>Planı seç</h3><p>Aylıq və ya illik planın altındakı düyməyə bas.</p></div>
+        <div class="step"><h3>Telegram-da yaz</h3><p>Hazır mətn Telegram-da açılır. Biz sənə ödəniş üçün kart rekvizitlərini göndəririk.</p></div>
+        <div class="step"><h3>Ödə, hesab açılsın</h3><p>Köçürüb çeki göndərən kimi hesabın premium olur.</p></div>
+        {% else %}
+        <div class="step"><h3>Planı seç</h3><p>Aylıq və ya illik planın altındakı "Kartla al" düyməsinə bas.</p></div>
+        <div class="step"><h3>Kartla ödə</h3><p>Bankın təhlükəsiz səhifəsində kartını daxil et. Kart məlumatları bizdə saxlanmır.</p></div>
+        <div class="step"><h3>Hesab avtomatik açılır</h3><p>Ödəniş təsdiqlənən kimi premium aktivləşir.</p></div>
+        {% endif %}
+    </div>
+    {% if TG %}
+    <div class="tg-section" style="margin-top:30px">
+        <div class="tg-ico">✈</div>
+        <div><h3 style="margin:0 0 6px">Sualın var?</h3><p class="muted" style="margin:0">Plan seçməkdə çətinlik çəkirsənsə və ya ödəniş haqqında soruşmaq istəyirsənsə, Telegram-da yaz.</p></div>
+        <div class="tg-actions"><a class="btn" href="https://t.me/{{ SITE.telegram }}" target="_blank" rel="noopener" style="margin:0">Telegram-da yaz →</a>{% if SITE.whatsapp %}<a class="btn ghost" href="https://wa.me/{{ SITE.whatsapp }}" style="margin:0">WhatsApp</a>{% endif %}</div>
+    </div>
+    {% endif %}
 </section>
 {% endblock %}

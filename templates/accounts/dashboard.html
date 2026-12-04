@@ -1,28 +1,21 @@
 {% extends "base.html" %}
-{% block title %}Kabinet{% endblock %}
+{% block title %}Kabinet | {{ SITE.name }}{% endblock %}
 {% block content %}
 <section class="section narrow">
     <h2>Salam, {{ user.username }}</h2>
-    <div class="stats">
-        <div class="stat"><b>{{ total_done }}</b>tamamlanan dərs</div>
-        <div class="stat"><b>{% if is_premium %}Premium{% else %}Pulsuz{% endif %}</b>hesab növü</div>
-    </div>
+    {% include 'rooms/_stats.html' %}
+    <p style="margin-top:14px"><a class="btn ghost" href="{% url 'profile' user.username %}" style="margin:0">Açıq profilim</a>
+    <a class="btn" href="{% url 'rooms' %}" style="margin:0 0 0 10px">Otaqlara keç</a></p>
     {% if not is_premium %}
-    <div class="lock-box">
-        <strong>Premium ilə daha çox imkan</strong>
-        <p>Layihə əsaslı kurslar, tapşırıq həlləri və sertifikat.</p>
-        <a href="{% url 'premium' %}" class="btn">Premium planlara bax</a>
-    </div>
+    <div class="lock-box"><strong>Premium ilə daha çox imkan</strong><p>Premium kurslar, otaqlar və tapşırıqlar.</p><a href="{% url 'premium' %}" class="btn">Premium planlara bax</a></div>
     {% endif %}
-    <h3>Kurslarım</h3>
+    <h3 style="margin-top:34px">Kurslarım</h3>
     {% for r in rows %}
     <a class="course-card" href="{% url 'course_detail' r.course.slug %}" style="margin-top:14px">
         <h3>{{ r.course.icon }} {{ r.course.title }}</h3>
         <progress class="bar" value="{{ r.percent }}" max="100"></progress>
         <small>{{ r.done }} / {{ r.total }} dərs ({{ r.percent }}%)</small>
     </a>
-    {% empty %}
-    <p class="muted">Hələ dərs tamamlamamısan. <a href="{% url 'courses' %}">Kurslara bax</a></p>
-    {% endfor %}
+    {% empty %}<p class="muted">Hələ dərs tamamlamamısan. <a href="{% url 'courses' %}">Kurslara bax</a></p>{% endfor %}
 </section>
 {% endblock %}

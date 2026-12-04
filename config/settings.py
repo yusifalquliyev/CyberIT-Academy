@@ -32,11 +32,13 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'django.contrib.sitemaps',
-
     'accounts',
     'core',
     'courses',
     'sections',
+    'paths',
+    'rooms',
+    'payments',
 ]
 
 MIDDLEWARE = [
@@ -136,7 +138,7 @@ if not DEBUG:
 # ===== Sayt tənzimləmələri (qiymətləri və əlaqəni buradan dəyiş) =====
 SITE = {
     'name': 'CyberIT Academy',
-    'telegram': 'alguliev',
+    'telegram': 'algulievy',
     'telegram_channel': 'cyberit_academy',   # kanalı yaratmamısansa boş burax: ''
     'whatsapp': '',
     'email': '',                             # əlaqə e-poçtu (istəyə bağlı)

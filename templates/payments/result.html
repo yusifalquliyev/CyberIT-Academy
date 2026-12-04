@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Ödənişin nəticəsi | {{ SITE.name }}{% endblock %}
+{% block content %}
+<section class="section narrow" style="text-align:center">
+    {% if order.status == 'paid' %}
+        <div class="icon big">🎉</div>
+        <h2 style="padding:0">Ödəniş uğurludur!</h2>
+        <p class="muted">{{ plan_name }} aktivləşdi. İndi bütün premium kurslar və tapşırıqlar açıqdır.</p>
+        <a class="btn" href="{% url 'courses' %}">Kurslara keç</a>
+        <a class="btn ghost" href="{% url 'dashboard' %}">Kabinetə bax</a>
+    {% elif order.status == 'failed' %}
+        <div class="icon big">⚠️</div>
+        <h2 style="padding:0">Ödəniş alınmadı</h2>
+        <p class="muted">Kartdan pul çəkilməyib və ya əməliyyat ləğv olunub. İstəsən yenidən cəhd et.</p>
+        <a class="btn" href="{% url 'premium' %}">Premium səhifəsinə qayıt</a>
+    {% elif order.provider == 'manual' %}
+        <div class="icon big">💬</div>
+        <h2 style="padding:0">İndi Telegram-da yaz</h2>
+        <p class="muted">{{ plan_name }}: <b>{{ order.amount }} AZN</b>. Sifariş kodun: <b>{{ code }}</b></p>
+        <div class="tg-msg" id="tgmsg">{{ tg_text }}</div>
+        {% if SITE.telegram != 'SENIN_ISTIFADECI_ADIN' %}
+            <a class="btn" href="https://t.me/{{ SITE.telegram }}?text={{ tg_text|urlencode }}">Telegram-da yaz →</a>
+        {% else %}<p class="msg-bad">Telegram adı hələ təyin olunmayıb (config/settings.py → SITE → telegram).</p>{% endif %}
+        <button class="btn ghost" type="button" onclick="navigator.clipboard.writeText(document.getElementById('tgmsg').innerText);this.textContent='Kopyalandı ✔'">Mətni kopyala</button>
+        <ol style="text-align:left;max-width:520px;margin:26px auto 0;color:#cdd7e0;line-height:2">
+            <li>Mətni Telegram-da göndər (düymə mətni avtomatik doldurur, olmasa kopyalayıb yapışdır).</li>
+            <li>Sənə kart rekvizitlərini göndərəcəyik.</li>
+            <li>Köçürüb çeki göndər, hesabın premium olacaq.</li>
+        </ol>
+        <p class="muted" style="margin-top:18px;font-size:14px">Təsdiqdən sonra bu səhifəni yeniləsən, vəziyyət dəyişəcək.</p>
+    {% else %}
+        <div class="icon big">⏳</div>
+        <h2 style="padding:0">Ödəniş yoxlanılır</h2>
+        <p class="muted">Bank təsdiqi bir neçə saniyə çəkə bilər. Səhifəni yenilə. Premium dərhal aktivləşməsə, Telegram-da yaz.</p>
+        <a class="btn" href="{% url 'pay_result' order.reference %}">Yenilə</a>
+    {% endif %}
+</section>
+{% endblock %}

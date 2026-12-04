@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Sınaq ödənişi{% endblock %}
+{% block content %}
+<section class="section narrow" style="text-align:center">
+    <div class="icon big">🧪</div>
+    <h2 style="padding:0">SINAQ ödəniş səhifəsi</h2>
+    <p class="muted">Bu, real bankın əvəzinə sınaq üçündür. Kart məlumatı istənmir, real pul çəkilmir.</p>
+    <p><b>{{ order.amount }} AZN</b> / {{ order.plan }}</p>
+    <form method="post" style="display:inline">{% csrf_token %}<input type="hidden" name="r" value="ok"><button class="btn" type="submit">Uğurlu ödəniş</button></form>
+    <form method="post" style="display:inline">{% csrf_token %}<input type="hidden" name="r" value="fail"><button class="btn ghost" type="submit">Uğursuz ödəniş</button></form>
+</section>
+{% endblock %}

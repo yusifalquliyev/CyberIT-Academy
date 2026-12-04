@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}{{ room.title }} | {{ SITE.name }}{% endblock %}
+{% block desc %}{{ room.summary }}{% endblock %}
+{% block content %}
+<header class="sec-hero acc-green">
+    <p class="crumb"><a href="{% url 'rooms' %}">Otaqlar</a></p>
+    <div class="sec-icon big">{{ room.icon }}</div>
+    <h1>{{ room.title }}</h1>
+    <p class="muted">{{ room.summary }}</p>
+    <div class="room-meta" style="margin-top:14px"><span class="badge diff-{{ room.difficulty }}">{{ room.get_difficulty_display }}</span><span>⏱ {{ room.minutes }} dəq</span><span class="xp">{{ xp_total }} XP</span>{% if room.is_premium %}<span class="badge pro">★ Premium</span>{% endif %}</div>
+    {% if user.is_authenticated %}<progress class="bar" value="{{ pct }}" max="100" style="max-width:420px"></progress><small class="muted">{{ n }}/{{ total }} sual həll edilib ({{ pct }}%)</small>{% endif %}
+</header>
+<section class="section narrow">
+    {% if not user.is_authenticated %}<p class="notice">Cavabları yoxlamaq və XP qazanmaq üçün <a href="{% url 'login' %}" style="color:var(--green)">giriş et</a> və ya <a href="{% url 'register' %}" style="color:var(--green)">qeydiyyatdan keç</a>.</p>{% endif %}
+    {% for x in tasks %}
+    <article class="task" id="t{{ x.t.id }}">
+        <h3><span class="tnum">{{ forloop.counter }}</span> {{ x.t.title }} <small class="muted">{{ x.done }}/{{ x.total }}</small></h3>
+        {% if x.locked %}
+            <div class="lock-box"><strong>Bu tapşırıq premium üzvlər üçündür 🔒</strong><p>Otağın ilk tapşırığı pulsuzdur.</p><a href="{% url 'premium' %}" class="btn">Premium planlara bax</a></div>
+        {% else %}
+            <div class="lesson-body">{{ x.t.content|safe }}</div>
+            {% for item in x.qs %}{% with q=item.q %}
+            <div class="qbox {% if item.solved %}solved{% endif %}" id="q{{ q.id }}">
+                <p class="qtext">{{ q.text }} <span class="xp">+{{ q.points }} XP</span></p>
+                {% if item.solved %}
+                    <p class="qans">✔ {{ q.shown_answer }}</p>
+                {% elif user.is_authenticated %}
+                    <form class="q-form" method="post" action="{% url 'room_answer' room.slug q.id %}">{% csrf_token %}
+                        <input type="text" name="answer" placeholder="{{ q.mask }}" autocomplete="off" required>
+                        <button class="btn" type="submit">Göndər</button>
+                    </form>
+                    {% if q.hint %}<details><summary>İpucu</summary><p>{{ q.hint }}</p></details>{% endif %}
+                {% endif %}
+            </div>
+            {% endwith %}{% endfor %}
+        {% endif %}
+    </article>
+    {% endfor %}
+    {% if pct == 100 and user.is_authenticated %}<div class="cta-box"><h2>🎉 Otağı tamamladın!</h2><p>Növbəti otağı seç və XP qazanmağa davam et.</p><a class="btn" href="{% url 'rooms' %}">Digər otaqlar</a></div>{% endif %}
+</section>
+{% endblock %}

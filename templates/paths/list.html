@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Öyrənmə yolları | {{ SITE.name }}{% endblock %}
+{% block desc %}Sıfırdan peşəkar səviyyəyə addım-addım öyrənmə yolları: kibertəhlükəsizlik, veb təhlükəsizlik, Python və Linux.{% endblock %}
+{% block content %}
+<header class="page-hero">
+    <h1>Sıfırdan <span>yuxarıya</span></h1>
+    <p>Hara başlayacağını bilmirsən? Yolu seç, addımları ardıcıl keç. Hər addım bir kurs və ya laboratoriyadır, irəliləyişin avtomatik izlənir.</p>
+</header>
+<section class="section" style="padding-top:20px">
+    <div class="path-grid">
+        {% for i in items %}
+        <a class="path-card acc-{{ i.p.accent }}" href="{% url 'path' i.p.slug %}">
+            <div class="sec-icon">{{ i.p.icon }}</div>
+            <h3>{{ i.p.title }}</h3>
+            <p class="muted">{{ i.p.tagline }}</p>
+            <div class="sec-meta"><span>{{ i.n }} addım</span><span>{{ i.courses }} kurs</span></div>
+            {% if user.is_authenticated %}<progress class="bar" value="{{ i.pct }}" max="100"></progress><small class="muted">{{ i.pct }}% tamamlanıb</small>{% endif %}
+        </a>
+        {% empty %}<p class="muted">Yollar hələ əlavə olunmayıb.</p>{% endfor %}
+    </div>
+</section>
+{% endblock %}

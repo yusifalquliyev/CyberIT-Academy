@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}{{ u.username }} | {{ SITE.name }}{% endblock %}
+{% block content %}
+<header class="page-hero">
+    <div class="avatar">{{ u.username|slice:":1"|upper }}</div>
+    <h1 style="font-size:44px">{{ u.username }}{% if st.premium %} <span class="pro-badge">★ Premium</span>{% endif %}</h1>
+</header>
+<section class="section narrow" style="padding-top:10px">
+    {% include 'rooms/_stats.html' %}
+    {% if st.rooms_done %}
+    <h3 style="margin:30px 0 14px">Tamamlanan otaqlar</h3>
+    <div class="chips">{% for r in st.rooms_done %}<a href="{% url 'room' r.slug %}"><span>{{ r.icon }} {{ r.title }}</span></a>{% endfor %}</div>
+    {% endif %}
+</section>
+{% endblock %}

@@ -1,13 +1,15 @@
 {% extends "base.html" %}
 {% block content %}
 
-<section class="hero">
+<section class="hero hero-fx">
+    <canvas id="net" aria-hidden="true"></canvas>
     <div class="hero-content">
         <span class="tag">Hamı üçün açıq IT təhsili</span>
         <h1>Öyrən. Təcrübə et. <span>Gələcəyi qoru.</span></h1>
-        <p>Kibertəhlükəsizlik, proqramlaşdırma və şəbəkə üzrə praktiki dərslər. Əsas dərslər pulsuzdur, irəli səviyyə kurslar premium üzvlər üçündür.</p>
-        <a href="{% url 'courses' %}" class="btn">Kurslara bax</a>
-        <a href="{% url 'premium' %}" class="btn ghost">Premium nədir?</a>
+        <p class="typing-line">İndi öyrən: <b class="rot" data-words="XSS,SQL Injection,CSRF,Linux,Python,Kriptoqrafiya,Etik hakerlik"></b></p>
+        <p>Kibertəhlükəsizlik, veb təhlükəsizlik, Python və Linux üzrə praktiki dərslər, canlı laboratoriya və sıfırdan peşəkarlığa aparan öyrənmə yolları. Əsas hissə pulsuzdur.</p>
+        <a href="{% url 'paths' %}" class="btn">Yolunu seç</a>
+        <a href="{% url 'labs' %}" class="btn ghost">Laboratoriyaya bax</a>
     </div>
     <div class="terminal" aria-hidden="true">
         <div class="t-bar"><i></i><i></i><i></i></div>
@@ -20,11 +22,44 @@
     </div>
 </section>
 
+<div class="ticker" aria-hidden="true"><div class="tick-track">
+{% for r in "12" %}<span>XSS</span><span>CSRF</span><span>SQL Injection</span><span>IDOR</span><span>SSRF</span><span>Nmap</span><span>Linux</span><span>Python</span><span>Kriptoqrafiya</span><span>Forensika</span><span>OWASP Top 10</span><span>Etik hakerlik</span>{% endfor %}
+</div></div>
+
 <section class="stats-strip">
-    <div><b>{{ n_courses }}</b><span>kurs</span></div>
-    <div><b>{{ n_lessons }}</b><span>dərs</span></div>
-    <div><b>{{ n_users }}</b><span>öyrənən</span></div>
+    <div><b data-count="{{ n_courses }}">{{ n_courses }}</b><span>kurs</span></div>
+    <div><b data-count="{{ n_rooms }}">{{ n_rooms }}</b><span>otaq</span></div>
+    <div><b data-count="{{ n_lessons }}">{{ n_lessons }}</b><span>dərs</span></div>
+    <div><b data-count="{{ n_users }}">{{ n_users }}</b><span>öyrənən</span></div>
     <div><b>0 AZN</b><span>ilə başlayırsan</span></div>
+</section>
+
+<section class="section">
+    <h2>Öyrənmə yolları</h2>
+    <div class="path-grid">
+        {% for p in paths %}
+        <a class="path-card acc-{{ p.accent }}" href="{% url 'path' p.slug %}">
+            <div class="sec-icon">{{ p.icon }}</div>
+            <h3>{{ p.title }}</h3>
+            <p class="muted">{{ p.tagline }}</p>
+            <div class="sec-meta"><span>{{ p.steps.count }} addım</span><span>Sıfırdan irəli səviyyəyə</span></div>
+        </a>
+        {% empty %}<p class="muted">Yollar tezliklə əlavə olunacaq.</p>{% endfor %}
+    </div>
+</section>
+
+<section class="section">
+    <h2>Praktiki otaqlar</h2>
+    <div class="room-grid">
+        {% for r in top_rooms %}
+        <a class="room-card" href="{% url 'room' r.slug %}">
+            <div class="room-top"><span class="room-ico">{{ r.icon }}</span><span class="badge diff-{{ r.difficulty }}">{{ r.get_difficulty_display }}</span></div>
+            <h3>{{ r.title }}</h3><p class="muted">{{ r.summary }}</p>
+            <div class="room-meta"><span>⏱ {{ r.minutes }} dəq</span><span class="xp">{{ r.total_xp }} XP</span></div>
+        </a>
+        {% endfor %}
+    </div>
+    <p style="margin-top:20px"><a class="btn ghost" href="{% url 'rooms' %}" style="margin:0">Bütün otaqlar →</a></p>
 </section>
 
 <section class="section">
@@ -39,50 +74,73 @@
                 <div class="sec-meta"><span>{{ t.all_courses.count }} kurs</span><span>{{ t.children.count }} alt bölmə</span></div>
             </a>
         </div>
-        {% empty %}<p class="muted">Bölmələr tezliklə əlavə olunacaq.</p>{% endfor %}
+        {% endfor %}
     </div>
 </section>
 
 <section class="section" id="kurslar">
     <h2>Son kurslar</h2>
     <div class="courses">
-        {% for c in courses %}
-            {% include 'courses/_card.html' with c=c %}
-        {% empty %}
-            <p class="muted">Hələ kurs yoxdur. Admin paneldən (/admin/) ilk kursu əlavə et.</p>
-        {% endfor %}
+        {% for c in courses %}{% include 'courses/_card.html' with c=c %}
+        {% empty %}<p class="muted">Hələ kurs yoxdur.</p>{% endfor %}
     </div>
 </section>
 
 <section class="section">
     <h2>Necə işləyir?</h2>
     <div class="steps">
-        <div class="step"><h3>Hesab yarat</h3><p>Bir neçə saniyəyə qeydiyyatdan keç. Pulsuz kurslara dərhal çıxış əldə et.</p></div>
-        <div class="step"><h3>Dərsləri keç</h3><p>Hər dərsi oxu, kodu özün yoxla və "Tamamladım" ilə irəliləyişini saxla.</p></div>
-        <div class="step"><h3>Premiuma yüksəl</h3><p>İstəsən, layihə əsaslı irəli səviyyə kurslara və tapşırıq həllərinə keç.</p></div>
+        <div class="step"><h3>Yolunu seç</h3><p>Sıfırdan başla və ya maraqlandığın istiqaməti (veb təhlükəsizlik, Python, Linux) seç.</p></div>
+        <div class="step"><h3>Öyrən və təcrübə et</h3><p>Dərsi oxu, kodu özün sına, sonra laboratoriyada flag tapıb xal qazan.</p></div>
+        <div class="step"><h3>Premiuma yüksəl</h3><p>İstəsən, irəli səviyyə kurslara və premium tapşırıqlara keç.</p></div>
     </div>
 </section>
 
 <section class="section">
-    <h2>Niyə CyberIT Academy?</h2>
-    <div class="courses">
-        <div class="course-card"><div class="icon">🧪</div><h3>Praktiki dərslər</h3><p>Hər mövzu real kod və nümunələrlə izah olunur.</p></div>
-        <div class="course-card"><div class="icon">📈</div><h3>İrəliləyişini izlə</h3><p>Tamamladığın dərsləri və kurs irəliləyişini kabinetdə gör.</p></div>
-        <div class="course-card"><div class="icon">🔓</div><h3>Pulsuzla başla</h3><p>Əsas dərslər hamıya açıqdır. Premium istəyə bağlıdır.</p></div>
+    <div class="py-teaser">
+        <div>
+            <span class="tag">Pulsuz</span>
+            <h2 style="padding:0;margin:14px 0 0">Brauzerdə Python yaz və işlət</h2>
+            <p>Heç nə quraşdırmadan kod yaz, nəticəni dərhal gör. Dərslərdəki hər nümunəni dəyişdirib sına.</p>
+            <a href="{% url 'playground' %}" class="btn">Kod yazmağa başla</a>
+        </div>
+        <div class="terminal" aria-hidden="true">
+            <div class="t-bar"><i></i><i></i><i></i></div>
+<pre style="line-height:1.8"><span style="color:#38bdf8">def</span> salam(ad):
+    <span style="color:#38bdf8">return</span> f"Salam, {ad}!"
+
+print(salam("Hacker"))
+<span class="l ok" style="--i:3">&gt;&gt;&gt; Salam, Hacker!</span></pre>
+        </div>
     </div>
 </section>
 
 <section class="section narrow">
     <h2>Tez-tez verilən suallar</h2>
-    <details><summary>Saytdan pulsuz istifadə edə bilərəm?</summary><p>Bəli. Pulsuz kursların bütün dərsləri qeydiyyatsız da açıqdır.</p></details>
-    <details><summary>Premium nə verir?</summary><p>Premium kurslara, layihə əsaslı dərslərə və tapşırıq həllərinə çıxış.</p></details>
+    <details><summary>Saytdan pulsuz istifadə edə bilərəm?</summary><p>Bəli. Pulsuz kursların bütün dərsləri və pulsuz laboratoriya tapşırıqları açıqdır.</p></details>
+    <details><summary>Premium nə verir?</summary><p>Premium kurslara, layihə əsaslı dərslərə və premium laboratoriya tapşırıqlarına çıxış.</p></details>
     <details><summary>Premium necə alınır?</summary><p>Premium səhifəsindəki əlaqə düyməsi ilə yaz, ödənişdən sonra hesabın aktivləşir.</p></details>
 </section>
+
+{% if TG %}
+<section class="section">
+    <div class="tg-section">
+        <div class="tg-ico">✈</div>
+        <div>
+            <h2 style="padding:0;margin:0 0 8px">Telegram-da bizimlə əlaqə</h2>
+            <p class="muted" style="margin:0">Sualın var? Premium almaq və ya kurs haqqında məsləhət istəyirsən? Birbaşa yaz, cavab verək.</p>
+        </div>
+        <div class="tg-actions">
+            <a class="btn" href="https://t.me/{{ SITE.telegram }}" target="_blank" rel="noopener" style="margin:0">Yaz →</a>
+            {% if SITE.telegram_channel %}<a class="btn ghost" href="https://t.me/{{ SITE.telegram_channel }}" target="_blank" rel="noopener" style="margin:0">Kanala qoşul</a>{% endif %}
+        </div>
+    </div>
+</section>
+{% endif %}
 
 <section class="section">
     <div class="cta-box">
         <h2>Pulsuzla başla, istəyəndə yüksəl</h2>
-        <p>Premium ilə layihə əsaslı kurslara, tapşırıq həllərinə və sertifikata çıxış əldə edirsən.</p>
+        <p>Premium ilə irəli səviyyə kurslara, premium tapşırıqlara və peşəkar materiallara çıxış əldə edirsən.</p>
         <a href="{% url 'register' %}" class="btn">İndi qeydiyyatdan keç</a>
     </div>
 </section>

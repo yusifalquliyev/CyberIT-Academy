@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Əlaqə | {{ SITE.name }}{% endblock %}
+{% block content %}
+<header class="page-hero">
+    <h1>Bizimlə <span>əlaqə</span></h1>
+    <p>Sual, təklif, səhv bildirişi və ya premium haqqında: bizə yaz.</p>
+</header>
+<section class="section narrow" style="padding-top:20px">
+    <div class="contact-grid">
+        {% if TG %}<a class="contact-card" href="https://t.me/{{ SITE.telegram }}" target="_blank" rel="noopener"><span class="ci">✈</span><b>Telegram</b><small>@{{ SITE.telegram }}</small></a>{% endif %}
+        {% if SITE.telegram_channel %}<a class="contact-card" href="https://t.me/{{ SITE.telegram_channel }}" target="_blank" rel="noopener"><span class="ci">📣</span><b>Telegram kanalı</b><small>@{{ SITE.telegram_channel }}</small></a>{% endif %}
+        {% if SITE.whatsapp %}<a class="contact-card" href="https://wa.me/{{ SITE.whatsapp }}" target="_blank" rel="noopener"><span class="ci">💬</span><b>WhatsApp</b><small>{{ SITE.whatsapp }}</small></a>{% endif %}
+        {% if SITE.email %}<a class="contact-card" href="mailto:{{ SITE.email }}"><span class="ci">✉</span><b>E-poçt</b><small>{{ SITE.email }}</small></a>{% endif %}
+    </div>
+    <p class="muted" style="margin-top:28px">Hesabın, sifarişin və ya məlumatların silinməsi ilə bağlı müraciətlərdə istifadəçi adını yaz. Daha çox məlumat: <a href="{% url 'privacy' %}">gizlilik siyasəti</a>, <a href="{% url 'terms' %}">istifadə qaydaları</a>, <a href="{% url 'refund' %}">geri ödəniş</a>.</p>
+</section>
+{% endblock %}

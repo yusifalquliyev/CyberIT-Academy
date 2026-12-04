@@ -1,15 +1,14 @@
-﻿{% extends "base.html" %}
-{% block title %}Yeni parol{% endblock %}
+{% extends "base.html" %}
+{% block title %}Yeni parol | {{ SITE.name }}{% endblock %}
 {% block content %}
-{% if validlink %}
-<h2>Yeni parol təyin et</h2>
-<form method="post">
-{% csrf_token %}
-{{ form.as_p }}
-<button type="submit">Parolu dəyiş</button>
-</form>
-{% else %}
-<h2>Link etibarsızdır</h2>
-<a href="{% url 'password_reset' %}">Yeni link istə</a>
-{% endif %}
+<section class="auth">
+    {% if validlink %}
+        <h2>Yeni parol təyin et</h2>
+        <form method="post">{% csrf_token %}{{ form.as_p }}<button class="btn" type="submit">Parolu dəyiş</button></form>
+    {% else %}
+        <h2>Link etibarsızdır</h2>
+        <p class="muted">Link köhnəlib və ya artıq istifadə olunub. Yenisini istə.</p>
+        <p><a class="btn" href="{% url 'password_reset' %}">Yeni link istə</a></p>
+    {% endif %}
+</section>
 {% endblock %}

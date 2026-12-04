@@ -1,0 +1,18 @@
+<div class="lvl-card">
+    <div class="lvl-num"><small>Səviyyə</small>{{ st.level }}</div>
+    <div class="lvl-body">
+        <div class="lvl-top"><b>{{ st.xp }} XP</b><span class="muted">növbəti səviyyəyə: {{ st.next }} XP</span></div>
+        <progress class="bar" value="{{ st.pct }}" max="100"></progress>
+        <div class="lvl-chips">
+            <span>🔥 {{ st.streak }} günlük seriya</span>
+            <span>🏆 Reytinq: {% if st.rank %}#{{ st.rank }}{% else %}-{% endif %}</span>
+            <span>✔ {{ st.solved }} həll</span>
+            <span>🏠 {{ st.rooms_done|length }} otaq</span>
+            <span>🎓 {{ st.courses_done }} kurs</span>
+        </div>
+    </div>
+</div>
+<h3 style="margin:30px 0 14px">Nişanlar <small class="muted">{{ st.badges_got }}/{{ st.badges|length }}</small></h3>
+<div class="badge-grid">
+    {% for b in st.badges %}<div class="bdg {% if not b.got %}off{% endif %}" title="{{ b.desc }}"><span>{{ b.icon }}</span><b>{{ b.name }}</b><small>{{ b.desc }}</small></div>{% endfor %}
+</div>

@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Ödəniş | {{ SITE.name }}{% endblock %}
+{% block content %}
+<header class="page-hero">
+    <h1>Premium <span>al</span></h1>
+    <p>Ödənişdən sonra hesabın premium olur.</p>
+</header>
+<section class="section" style="padding-top:20px">
+    {% if test_mode %}<p class="notice">SINAQ REJİMİ: real pul çəkilmir.</p>{% endif %}
+    <div class="pay-grid">
+        <div class="pay-card">
+            <h3>{{ plan_name }}</h3>
+            <div class="price">{{ amount }} AZN <small>/ {{ days }} gün</small></div>
+            <ul class="plan-list">
+                <li>Bütün premium kurslar və dərslər</li>
+                <li>Premium laboratoriya tapşırıqları</li>
+                <li>Ödənişdən sonra hesab aktivləşir</li>
+            </ul>
+            <p class="muted" style="font-size:14px;margin:14px 0 0">Hesab: <b>{{ user.username }}</b></p>
+        </div>
+        <div class="pay-card">
+            {% if provider == 'manual' %}
+                <div class="tg-bubble" aria-hidden="true">💬 Salam! {{ plan_name }} almaq istəyirəm...</div>
+                <p class="muted">Düyməyə basanda <b>hazır mətn</b> Telegram-da açılır. Biz sənə ödəniş üçün kart rekvizitlərini göndəririk. Köçürüb çeki göndərəndən sonra hesabın aktivləşir.</p>
+                <form method="post">{% csrf_token %}<button class="btn" type="submit" style="width:100%;margin-top:6px">💬 Telegram ilə al</button></form>
+            {% else %}
+                <div class="cc-visual" aria-hidden="true">
+                    <div class="cc-chip"></div>
+                    <div class="cc-num">•••• •••• •••• ••••</div>
+                    <div class="cc-row"><span>{{ user.username|upper }}</span><span>••/••</span></div>
+                </div>
+                <form method="post">{% csrf_token %}<button class="btn" type="submit" style="width:100%;margin-top:6px">🔒 Kartla təhlükəsiz ödə: {{ amount }} AZN</button></form>
+                <p class="muted secure-note">Kart məlumatlarını <b>bankın təhlükəsiz ödəniş səhifəsində</b> yazırsan. Onlar bizim saytda yazılmır və saxlanmır.</p>
+            {% endif %}
+        </div>
+    </div>
+</section>
+{% endblock %}

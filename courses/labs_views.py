@@ -39,6 +39,5 @@ def lab_detail(request, slug):
 
 
 def leaderboard(request):
-    rows = (User.objects.annotate(points=Sum('solves__challenge__points'), n=Count('solves'))
-            .filter(n__gt=0).order_by('-points', 'username')[:20])
-    return render(request, 'labs/leaderboard.html', {'rows': rows})
+    from rooms.stats import leaderboard as lb
+    return render(request, 'labs/leaderboard.html', {'rows': lb(30)})

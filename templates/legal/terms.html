@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}İstifadə qaydaları | {{ SITE.name }}{% endblock %}
+{% block content %}
+<section class="section narrow legal">
+    <h2>İstifadə qaydaları</h2>
+    <p class="muted">Son yenilənmə: 30 noyabr 2026</p>
+    <h3>1. Qəbul</h3>
+    <p>Saytdan istifadə etməklə bu qaydalarla razılaşırsan. Razı deyilsənsə, saytdan istifadə etmə.</p>
+    <h3>2. Xidmət</h3>
+    <p>{{ SITE.name }} təhsil məzmunu təqdim edir: kurslar, dərslər, laboratoriya tapşırıqları və öyrənmə yolları. Məzmun təhsil məqsədlidir və nəticə vəd etmir.</p>
+    <h3>3. Hesab</h3>
+    <ul>
+        <li>Qeydiyyatda düzgün məlumat ver.</li>
+        <li>Parolunu qoru. Hesabında baş verən əməliyyatlara görə sən məsuliyyət daşıyırsan.</li>
+        <li>Hesabını başqası ilə paylaşma və ya satma.</li>
+    </ul>
+    <h3>4. Premium</h3>
+    <p>Premium giriş seçdiyin plan müddəti ərzində aktivdir (aylıq: 30 gün, illik: 365 gün) və avtomatik yenilənmir. Premium məzmun yalnız sənin şəxsi istifadən üçündür.</p>
+    <h3>5. Etik istifadə (vacib)</h3>
+    <p>Kibertəhlükəsizlik dərslərində öyrədilən üsullar <b>yalnız öz sistemlərində və ya sahibinin yazılı icazəsi olan mühitdə</b> tətbiq olunmalıdır. İcazəsiz sistemlərə müdaxilə qanunsuzdur və bütün məsuliyyət istifadəçiyə aiddir. Qanunsuz fəaliyyət aşkar olunsa, hesab bağlana bilər.</p>
+    <h3>6. Müəllif hüququ</h3>
+    <p>Saytdakı dərslər, tapşırıqlar və dizayn {{ SITE.name }}-ə məxsusdur. Məzmunu icazəsiz kopyalamaq, yaymaq və ya satmaq qadağandır.</p>
+    <h3>7. Qadağalar</h3>
+    <ul>
+        <li>Sayta və ya digər istifadəçilərə hücum etmək, avtomatik skan və ya həddindən artıq sorğu göndərmək.</li>
+        <li>Laboratoriya cavablarını ictimai yerlərdə (sosial şəbəkə, forum) yaymaq.</li>
+        <li>Saytın təhlükəsizlik mexanizmlərini aşmağa cəhd etmək.</li>
+    </ul>
+    <h3>8. Məsuliyyətin məhdudlaşdırılması</h3>
+    <p>Məzmun "olduğu kimi" təqdim olunur. Texniki problemlər və ya məzmundakı səhvlər üçün qanunun icazə verdiyi həddə məsuliyyət daşımırıq. Səhv tapsan, bizə yaz.</p>
+    <h3>9. Hesabın dayandırılması</h3>
+    <p>Qaydaları pozan hesabı xəbərdarlıqla və ya xəbərdarlıqsız bağlaya bilərik.</p>
+    <h3>10. Dəyişikliklər</h3>
+    <p>Qaydalar yenilənə bilər. Yeni versiya bu səhifədə dərc olunduqda qüvvəyə minir.</p>
+    <h3>11. Əlaqə</h3>
+    <p><a href="{% url 'contact' %}">Əlaqə</a> səhifəsi ilə yaz.</p>
+</section>
+{% endblock %}

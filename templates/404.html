@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Səhifə tapılmadı | {{ SITE.name }}{% endblock %}
+{% block content %}
+<section class="section narrow" style="text-align:center;padding-top:100px">
+    <div class="err-code">404</div>
+    <h2 style="padding:0">Bu səhifə tapılmadı</h2>
+    <p class="muted">Ünvan səhv yazılıb və ya səhifə silinib.</p>
+    <a class="btn" href="{% url 'home' %}">Ana səhifə</a>
+    <a class="btn ghost" href="{% url 'courses' %}">Kurslar</a>
+</section>
+{% endblock %}

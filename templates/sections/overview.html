@@ -1,20 +1,30 @@
 {% extends "base.html" %}
-{% block title %}Bölmələr | CyberIT Academy{% endblock %}
+{% block title %}Bölmələr | {{ SITE.name }}{% endblock %}
+{% block desc %}Kibertəhlükəsizlik, İT və Python bölmələri üzrə pulsuz və premium kurslar, alt bölmələr və praktiki tapşırıqlar.{% endblock %}
 {% block content %}
-<section class="section">
-    <h2>Bölmələr</h2>
-    {% for t in tops %}
-    <div class="acc-{{ t.accent }} sec-block">
-        <a class="sec-card" href="{% url 'section' t.slug %}" data-icon="{{ t.icon }}">
-            <div class="sec-icon">{{ t.icon }}</div>
-            <h3>{{ t.title }}</h3>
+<header class="page-hero">
+    <h1>Öyrənmə yolunu <span>seç</span></h1>
+    <p>Üç əsas istiqamət. Hər birində alt bölmələr, kurslar və praktiki tapşırıqlar var. Pulsuz başla, istəyəndə dərinləş.</p>
+</header>
+{% for t in tops %}
+<section class="sec-panel acc-{{ t.accent }}">
+    <div class="sec-panel-head">
+        <div class="ico">{{ t.icon }}</div>
+        <div>
+            <h2>{{ t.title }}</h2>
             <p>{{ t.tagline }}</p>
             <div class="sec-meta"><span>{{ t.all_courses.count }} kurs</span><span>{{ t.children.count }} alt bölmə</span></div>
-        </a>
-        <div class="sub-chips">
-            {% for c in t.children.all %}<a href="{% url 'section' c.slug %}">{{ c.icon }} {{ c.title }}</a>{% endfor %}
         </div>
+        <a class="btn" href="{% url 'section' t.slug %}">Bölməyə keç →</a>
     </div>
-    {% empty %}<p class="muted">Bölmələr hələ əlavə olunmayıb.</p>{% endfor %}
+    <div class="sub-list">
+        {% for c in t.children.all %}
+        <a class="sub-item" href="{% url 'section' c.slug %}">
+            <span class="si">{{ c.icon }}</span>
+            <span><b>{{ c.title }}</b><small>{{ c.courses.count }} kurs</small></span>
+        </a>
+        {% endfor %}
+    </div>
 </section>
+{% empty %}<p class="muted" style="padding:0 8%">Bölmələr hələ əlavə olunmayıb.</p>{% endfor %}
 {% endblock %}

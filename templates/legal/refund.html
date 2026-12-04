@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Geri ödəniş siyasəti | {{ SITE.name }}{% endblock %}
+{% block content %}
+<section class="section narrow legal">
+    <h2>Geri ödəniş siyasəti</h2>
+    <p class="muted">Son yenilənmə: 30 noyabr 2026</p>
+    <h3>Qiymətlər</h3>
+    <p>Premium aylıq: <b>{{ SITE.price_month }} AZN</b>. Premium illik: <b>{{ SITE.price_year }} AZN</b>.</p>
+    <h3>Raqəmsal məzmun</h3>
+    <p>Premium giriş ödənişin təsdiqindən dərhal sonra açıldığı üçün, istifadə olunmuş giriş üçün ödəniş qaytarılmır.</p>
+    <h3>Qaytarma halları</h3>
+    <ul>
+        <li>Ödəniş etdin, amma texniki səbəbdən premium giriş açılmadı.</li>
+        <li>Səhvən eyni plan üçün iki dəfə ödəniş etdin.</li>
+    </ul>
+    <p>Bu hallarda ödənişdən sonra <b>7 gün ərzində</b> bizə yaz, yoxlayıb həll edəcəyik.</p>
+    <h3>Necə müraciət etmək</h3>
+    <p>Sifariş kodunu, istifadəçi adını və çekin şəklini <a href="{% url 'contact' %}">əlaqə</a> vasitələri ilə göndər.</p>
+</section>
+{% endblock %}

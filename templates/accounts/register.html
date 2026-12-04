@@ -1,11 +1,13 @@
-﻿{% extends "base.html" %}
-{% block title %}Qeydiyyat | CyberIT Academy{% endblock %}
+{% extends "base.html" %}
+{% block title %}Qeydiyyat{% endblock %}
 {% block content %}
-<h2>Yeni hesab yarat</h2>
-<form method="post">
-    {% csrf_token %}
-    {{ form.as_p }}
-    <button type="submit">Qeydiyyatdan keç</button>
-</form>
-<p>Artıq hesabın var? <a href="{% url 'login' %}">Giriş</a></p>
+<section class="auth">
+    <h2>Qeydiyyat</h2>
+    <form method="post">{% csrf_token %}
+        {{ form.as_p }}
+        <p class="muted" style="font-size:13px">Qeydiyyatdan keçməklə <a href="{% url 'terms' %}">istifadə qaydaları</a> və <a href="{% url 'privacy' %}">gizlilik siyasəti</a> ilə razılaşırsan.</p>
+        <button class="btn" type="submit">Hesab yarat</button>
+    </form>
+    <p class="muted">Artıq hesabın var? <a href="{% url 'login' %}">Giriş</a></p>
+</section>
 {% endblock %}

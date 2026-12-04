@@ -32,7 +32,6 @@ class Lesson(models.Model):
         return f'{self.course.title}: {self.title}'
 
 
-
 from django.contrib.auth.models import User
 
 
@@ -43,7 +42,7 @@ class Progress(models.Model):
 
     class Meta:
         unique_together = ('user', 'lesson')
-        
+
 
 class Challenge(models.Model):
     CATS = [('web', 'Veb'), ('crypto', 'Kriptoqrafiya'), ('linux', 'Linux'),

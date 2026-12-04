@@ -12,7 +12,7 @@ class CourseAdmin(admin.ModelAdmin):
     list_display = ('title', 'level', 'is_premium')
     prepopulated_fields = {'slug': ('title',)}
     inlines = [LessonInline]
-    
+
 
 from .models import Challenge
 

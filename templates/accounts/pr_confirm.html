@@ -1,0 +1,15 @@
+﻿{% extends "base.html" %}
+{% block title %}Yeni parol{% endblock %}
+{% block content %}
+{% if validlink %}
+<h2>Yeni parol təyin et</h2>
+<form method="post">
+{% csrf_token %}
+{{ form.as_p }}
+<button type="submit">Parolu dəyiş</button>
+</form>
+{% else %}
+<h2>Link etibarsızdır</h2>
+<a href="{% url 'password_reset' %}">Yeni link istə</a>
+{% endif %}
+{% endblock %}

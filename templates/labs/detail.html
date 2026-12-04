@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}{{ ch.title }}{% endblock %}
+{% block content %}
+<section class="section narrow">
+    <a href="{% url 'labs' %}" class="muted">← Laboratoriya</a>
+    <div class="lab-top" style="margin-top:20px">
+        <span class="badge diff-{{ ch.difficulty }}">{{ ch.get_difficulty_display }}</span>
+        <span class="pts">{{ ch.points }} xal</span>
+    </div>
+    <h2>{{ ch.title }}</h2>
+    {% if allowed %}
+        <div class="lesson-body">{{ ch.description|safe }}</div>
+        {% if ch.hint %}<details><summary>İpucu</summary><p>{{ ch.hint }}</p></details>{% endif %}
+        {% if solved %}
+            <p class="msg-ok">✔ Bu tapşırığı artıq həll etmisən.</p>
+        {% else %}
+            {% if msg == 'bad' %}<p class="msg-bad">Yanlış flag. Yenidən cəhd et.</p>{% endif %}
+            <form class="flag-form" method="post">{% csrf_token %}
+                <input type="text" name="flag" placeholder="CYBERIT{...}" autocomplete="off" required>
+                <button class="btn" type="submit">Göndər</button>
+            </form>
+            {% if not user.is_authenticated %}<p class="muted" style="margin-top:12px">Xal qazanmaq üçün <a href="{% url 'login' %}">giriş et</a>.</p>{% endif %}
+        {% endif %}
+        {% if msg == 'ok' %}<p class="msg-ok">🎉 Düzgün! {{ ch.points }} xal qazandın.</p>{% endif %}
+    {% else %}
+        <div class="lock-box">
+            <strong>Bu tapşırıq premium üzvlər üçündür 🔒</strong>
+            <a href="{% url 'premium' %}" class="btn">Premium planlara bax</a>
+        </div>
+    {% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Kabinet{% endblock %}
+{% block content %}
+<section class="section narrow">
+    <h2>Salam, {{ user.username }}</h2>
+    <div class="stats">
+        <div class="stat"><b>{{ total_done }}</b>tamamlanan dərs</div>
+        <div class="stat"><b>{% if is_premium %}Premium{% else %}Pulsuz{% endif %}</b>hesab növü</div>
+    </div>
+    {% if not is_premium %}
+    <div class="lock-box">
+        <strong>Premium ilə daha çox imkan</strong>
+        <p>Layihə əsaslı kurslar, tapşırıq həlləri və sertifikat.</p>
+        <a href="{% url 'premium' %}" class="btn">Premium planlara bax</a>
+    </div>
+    {% endif %}
+    <h3>Kurslarım</h3>
+    {% for r in rows %}
+    <a class="course-card" href="{% url 'course_detail' r.course.slug %}" style="margin-top:14px">
+        <h3>{{ r.course.icon }} {{ r.course.title }}</h3>
+        <progress class="bar" value="{{ r.percent }}" max="100"></progress>
+        <small>{{ r.done }} / {{ r.total }} dərs ({{ r.percent }}%)</small>
+    </a>
+    {% empty %}
+    <p class="muted">Hələ dərs tamamlamamısan. <a href="{% url 'courses' %}">Kurslara bax</a></p>
+    {% endfor %}
+</section>
+{% endblock %}

@@ -1,0 +1,12 @@
+<a class="course-card cc" href="{% url 'course_detail' c.slug %}">
+    <div class="card-banner lvl-{{ c.level }}"><span>{{ c.icon }}</span></div>
+    <div class="card-body">
+        <div class="badges">
+            <span class="badge">{{ c.get_level_display }}</span>
+            {% if c.is_premium %}<span class="badge pro">★ Premium</span>{% else %}<span class="badge free">Pulsuz</span>{% endif %}
+        </div>
+        <h3>{{ c.title }}</h3>
+        <p>{{ c.description|truncatechars:95 }}</p>
+        <small>{{ c.lessons.count }} dərs</small>
+    </div>
+</a>

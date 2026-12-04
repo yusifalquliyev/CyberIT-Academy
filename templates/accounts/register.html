@@ -1,0 +1,11 @@
+﻿{% extends "base.html" %}
+{% block title %}Qeydiyyat | CyberIT Academy{% endblock %}
+{% block content %}
+<h2>Yeni hesab yarat</h2>
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Qeydiyyatdan keç</button>
+</form>
+<p>Artıq hesabın var? <a href="{% url 'login' %}">Giriş</a></p>
+{% endblock %}

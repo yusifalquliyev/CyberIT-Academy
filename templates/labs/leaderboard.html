@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Reytinq{% endblock %}
+{% block content %}
+<section class="section narrow">
+    <h2>Reytinq</h2>
+    <table class="board">
+        <tr><th>#</th><th>İstifadəçi</th><th>Həll</th><th>Xal</th></tr>
+        {% for r in rows %}
+        <tr class="{% if r.pk == user.pk %}me{% endif %}">
+            <td class="rank rank-{{ forloop.counter }}">{{ forloop.counter }}</td>
+            <td>{{ r.username }}</td><td>{{ r.n }}</td><td class="pts">{{ r.points }}</td>
+        </tr>
+        {% empty %}<tr><td colspan="4" class="muted">Hələ heç kim tapşırıq həll etməyib. İlk sən ol!</td></tr>{% endfor %}
+    </table>
+</section>
+{% endblock %}

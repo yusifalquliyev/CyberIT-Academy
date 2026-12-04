@@ -1,0 +1,259 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap');
+
+:root{--bg:#070b10;--surface:#0f1822;--surface2:#142030;--line:#223140;--green:#35e89a;--green-d:#1fb877;--gold:#f5c451;--text:#f4f7fa;--muted:#9baab8;--glow:rgba(53,232,154,.28)}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;line-height:1.65;
+background-image:radial-gradient(rgba(53,232,154,.07) 1px,transparent 1px);background-size:30px 30px}
+a{color:inherit}
+::selection{background:var(--green);color:#07110d}
+:focus-visible{outline:2px solid var(--green);outline-offset:3px}
+::-webkit-scrollbar{width:10px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:#1f2e3b;border-radius:10px}
+::-webkit-scrollbar-thumb:hover{background:var(--green-d)}
+.muted{color:var(--muted)}
+.muted a{color:var(--green)}
+
+/* Navbar */
+.navbar{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:16px 8%;background:rgba(7,11,16,.8);backdrop-filter:blur(14px);border-bottom:1px solid #1a2631}
+.logo{font-size:22px;font-weight:800;text-decoration:none;letter-spacing:-.02em}
+.logo span{color:var(--green);text-shadow:0 0 18px var(--glow)}
+.nav-links{display:flex;gap:26px;align-items:center}
+.nav-links a,.linkbtn{color:var(--muted);text-decoration:none;font-size:14px;font-weight:500;transition:.2s}
+.linkbtn{background:none;border:0;cursor:pointer;font-family:inherit}
+.nav-links a:hover,.linkbtn:hover{color:var(--green)}
+.who{font-size:14px;font-weight:600}
+.nav-links a.who{color:var(--text);font-weight:600}
+.nav-links .nav-cta{color:#07110d;background:var(--green);padding:9px 18px;border-radius:9px;font-weight:700;box-shadow:0 6px 20px var(--glow)}
+.nav-links .nav-cta:hover{color:#07110d;transform:translateY(-2px)}
+
+/* Hero */
+.hero{min-height:84vh;display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center;padding:80px 8%;
+background:radial-gradient(700px 380px at 82% 25%,rgba(53,232,154,.13),transparent 70%),radial-gradient(500px 300px at 5% 90%,rgba(53,232,154,.06),transparent 70%)}
+.tag{color:var(--green);border:1px solid #245c46;background:rgba(53,232,154,.06);padding:8px 18px;border-radius:30px;display:inline-block;margin-bottom:28px;font-size:13px;font-weight:500}
+.hero h1{font-size:clamp(42px,5.8vw,74px);line-height:1.06;letter-spacing:-.035em;margin-bottom:26px;font-weight:800}
+.hero h1 span{color:var(--green);text-shadow:0 0 40px var(--glow)}
+.hero p{color:var(--muted);font-size:18px;line-height:1.8;max-width:560px}
+.btn{display:inline-block;margin:34px 12px 0 0;padding:15px 28px;background:var(--green);color:#07110d;text-decoration:none;font-weight:700;border-radius:10px;border:2px solid var(--green);cursor:pointer;font-family:inherit;font-size:15px;transition:.25s;box-shadow:0 10px 30px var(--glow)}
+.btn:hover{transform:translateY(-3px);box-shadow:0 14px 38px rgba(53,232,154,.4)}
+.btn.ghost{background:transparent;color:var(--green);box-shadow:none}
+.btn.ghost:hover{background:rgba(53,232,154,.08);box-shadow:none}
+.btn.done{background:#0f2a22;color:var(--green);box-shadow:none}
+
+/* Terminal: səhifənin əsas vizual anı */
+.terminal{background:#0a121a;border:1px solid #2a4a3d;border-radius:16px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 60px rgba(53,232,154,.12);transform:perspective(1200px) rotateY(-4deg)}
+.t-bar{display:flex;gap:8px;padding:14px 16px;border-bottom:1px solid var(--line);background:#0d1822}
+.t-bar i{width:12px;height:12px;border-radius:50%;background:#2b3a46}
+.t-bar i:nth-child(1){background:#ff5f56}
+.t-bar i:nth-child(2){background:#ffbd2e}
+.t-bar i:nth-child(3){background:#27c93f}
+.terminal pre{padding:24px;font-family:'JetBrains Mono',monospace;font-size:14px;line-height:2;color:var(--muted);overflow-x:auto}
+.l{opacity:0;animation:show .01s forwards;animation-delay:calc(var(--i)*.7s)}
+.l.ok{color:var(--green);font-weight:600}
+.l.ok::after{content:"▌";margin-left:4px;animation:blink 1s steps(2) infinite}
+@keyframes show{to{opacity:1}}
+@keyframes blink{50%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.l{opacity:1;animation:none}.l.ok::after{animation:none}html{scroll-behavior:auto}}
+
+/* Bölmələr */
+.section{padding:80px 8%}
+.section.narrow{max-width:860px;margin:0 auto}
+.section h2{font-size:36px;letter-spacing:-.025em;margin-bottom:38px;position:relative;padding-bottom:16px}
+.section h2::after{content:"";position:absolute;left:0;bottom:0;width:54px;height:3px;border-radius:3px;background:var(--green);box-shadow:0 0 14px var(--glow)}
+.courses{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px}
+.course-card{display:block;text-decoration:none;background:linear-gradient(160deg,var(--surface2),var(--surface));border:1px solid var(--line);border-radius:16px;padding:28px;transition:.3s;position:relative;overflow:hidden}
+.course-card::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--green),transparent);opacity:0;transition:.3s}
+.course-card:hover{transform:translateY(-7px);border-color:#2e6b52;box-shadow:0 20px 50px rgba(0,0,0,.45),0 0 30px rgba(53,232,154,.1)}
+.course-card:hover::before{opacity:1}
+.icon{font-size:36px;margin-bottom:14px}
+.icon.big{font-size:54px}
+.course-card h3{margin:14px 0 8px;font-size:19px}
+.course-card p{color:var(--muted);margin-bottom:14px;font-size:15px}
+.course-card small{color:var(--muted)}
+.badges{display:flex;gap:8px;flex-wrap:wrap}
+.badge{font-size:12px;font-weight:600;padding:4px 11px;border-radius:20px;border:1px solid var(--line);color:var(--muted);background:rgba(255,255,255,.03)}
+.badge.free{color:var(--green);border-color:#245c46;background:rgba(53,232,154,.08)}
+.badge.pro{color:var(--gold);border-color:#6b5a22;background:rgba(245,196,81,.08)}
+
+.cta-box{background:radial-gradient(500px 220px at 50% 0%,rgba(53,232,154,.18),transparent 70%),linear-gradient(135deg,#0f2a22,var(--surface));border:1px solid #245c46;border-radius:22px;padding:64px 40px;text-align:center}
+.cta-box h2{padding-bottom:0}
+.cta-box h2::after{display:none}
+.cta-box p{color:var(--muted);max-width:520px;margin:0 auto;font-size:17px}
+.cta-box .btn{margin-right:0}
+
+/* Planlar */
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:26px;max-width:860px}
+.plan{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:36px;transition:.3s}
+.plan:hover{transform:translateY(-5px)}
+.plan.pro{border-color:#6b5a22;background:radial-gradient(400px 200px at 100% 0%,rgba(245,196,81,.12),transparent 70%),var(--surface);box-shadow:0 0 50px rgba(245,196,81,.08)}
+.price{font-size:44px;font-weight:800;letter-spacing:-.03em;margin:10px 0 20px}
+.price small{font-size:15px;color:var(--muted);font-weight:400}
+.plan ul{list-style:none;color:var(--muted);margin-bottom:8px}
+.plan li{padding:7px 0}
+.plan li::before{content:"✔ ";color:var(--green)}
+.notice{background:#0f2a22;border:1px solid #245c46;padding:14px 18px;border-radius:12px;margin-bottom:24px}
+
+/* Kurs və dərs səhifələri */
+.lesson-list{list-style:none;margin-top:30px}
+.lesson-list a{display:flex;justify-content:space-between;text-decoration:none;padding:17px 20px;border:1px solid var(--line);border-radius:12px;margin-bottom:10px;background:var(--surface);transition:.2s}
+.lesson-list a:hover{border-color:var(--green);transform:translateX(6px);background:var(--surface2)}
+.lock-box{background:var(--surface);border:1px dashed var(--gold);border-radius:16px;padding:28px;margin:24px 0}
+.lock-box p{color:var(--muted)}
+.lesson-layout{display:grid;grid-template-columns:270px 1fr;gap:44px}
+.lesson-side ul{list-style:none;margin-top:18px}
+.lesson-side li a{display:block;padding:10px 14px;text-decoration:none;color:var(--muted);border-radius:9px;font-size:15px}
+.lesson-side li.active a{background:var(--surface);color:var(--green);border-left:3px solid var(--green)}
+.lesson-side li a:hover{background:var(--surface);color:var(--green)}
+.lesson-body{min-width:0;max-width:760px}
+.lesson-body h2{margin-bottom:26px}
+.lesson-body p,.lesson-body li{color:#cdd7e0;margin-bottom:14px;font-size:16.5px}
+.lesson-body h3{margin:30px 0 12px}
+.lesson-body pre{background:#0a121a;border:1px solid var(--line);border-left:3px solid var(--green);border-radius:12px;padding:20px;overflow-x:auto;margin:20px 0}
+.lesson-body code{font-family:'JetBrains Mono',monospace;color:var(--green);font-size:14px}
+.lesson-nav{display:flex;gap:12px;flex-wrap:wrap;margin-top:36px}
+.lesson-nav .btn{margin:0}
+.done-mark{color:var(--green)}
+
+/* Axtarış və filtr */
+.filters{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:34px}
+.filters input,.filters select{padding:13px 16px;background:var(--surface);border:1px solid var(--line);border-radius:10px;color:var(--text);font-family:inherit;min-width:160px;transition:.2s}
+.filters input:focus,.filters select:focus{border-color:var(--green);outline:none;box-shadow:0 0 0 3px rgba(53,232,154,.12)}
+.filters input{flex:1;min-width:220px}
+.filters .btn{margin:0;box-shadow:none}
+
+/* İrəliləyiş zolağı */
+progress.bar{display:block;width:100%;height:9px;margin:14px 0 8px;border:0;border-radius:9px;overflow:hidden;background:var(--line);appearance:none}
+progress.bar::-webkit-progress-bar{background:var(--line)}
+progress.bar::-webkit-progress-value{background:linear-gradient(90deg,var(--green-d),var(--green))}
+progress.bar::-moz-progress-bar{background:var(--green)}
+
+/* FAQ və kabinet */
+details{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin-bottom:12px;transition:.2s}
+details[open]{border-color:#2e6b52}
+summary{cursor:pointer;font-weight:600}
+details p{color:var(--muted);margin-top:12px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;margin-bottom:34px}
+.stat{background:linear-gradient(160deg,var(--surface2),var(--surface));border:1px solid var(--line);border-radius:14px;padding:22px;color:var(--muted)}
+.stat b{display:block;font-size:32px;color:var(--green);letter-spacing:-.02em}
+
+/* Giriş və qeydiyyat */
+.auth{max-width:450px;margin:80px auto;padding:40px;background:linear-gradient(160deg,var(--surface2),var(--surface));border:1px solid var(--line);border-radius:20px;box-shadow:0 30px 70px rgba(0,0,0,.45)}
+.auth h2{margin-bottom:26px;padding-bottom:14px}
+.auth p{margin-bottom:14px}
+.auth label{display:block;font-size:14px;color:var(--muted);margin-bottom:6px}
+.auth input{width:100%;padding:13px 15px;background:var(--bg);border:1px solid var(--line);border-radius:10px;color:var(--text);font-family:inherit;transition:.2s}
+.auth input:focus{border-color:var(--green);outline:none;box-shadow:0 0 0 3px rgba(53,232,154,.12)}
+.auth .helptext,.auth .helptext ul{display:none}
+.auth .errorlist{color:#ff7b7b;font-size:13px;list-style:none}
+.auth .btn{width:100%;margin:12px 0 22px}
+
+footer{padding:36px;text-align:center;color:var(--muted);border-top:1px solid #1a2631;font-size:14px}
+
+@media (max-width:900px){
+ .hero{grid-template-columns:1fr}
+ .terminal{transform:none}
+ .lesson-layout{grid-template-columns:1fr}
+}
+@media (max-width:700px){
+ .navbar{padding:14px 5%;flex-wrap:wrap;gap:12px}
+ .nav-links{gap:14px;flex-wrap:wrap}
+ .hero,.section{padding:54px 6%}
+ .cta-box{padding:40px 22px}
+ .section h2{font-size:30px}
+}
+
+/* ===== Mərhələ 2: vizual yenilik ===== */
+.tag::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--green);margin-right:10px;box-shadow:0 0 10px var(--green)}
+.stats-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;margin:0 8%;background:var(--line);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.stats-strip div{background:var(--surface);padding:28px 20px;text-align:center}
+.stats-strip b{display:block;font-size:36px;font-weight:800;color:var(--green);letter-spacing:-.03em}
+.stats-strip span{color:var(--muted);font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:12px}
+.chips span{padding:11px 22px;border:1px solid var(--line);border-radius:30px;background:var(--surface);color:var(--muted);font-weight:500;transition:.2s}
+.chips span:hover{color:var(--green);border-color:#2e6b52;box-shadow:0 0 24px rgba(53,232,154,.14)}
+
+.cc{padding:0}
+.card-banner{height:118px;display:flex;align-items:center;justify-content:center;font-size:48px;border-bottom:1px solid var(--line)}
+.lvl-beginner{background:radial-gradient(circle at 30% 20%,rgba(53,232,154,.3),transparent 70%),#0d1f1a}
+.lvl-middle{background:radial-gradient(circle at 30% 20%,rgba(56,189,248,.3),transparent 70%),#0c1b26}
+.lvl-advanced{background:radial-gradient(circle at 30% 20%,rgba(167,139,250,.32),transparent 70%),#15122a}
+.card-body{padding:24px 26px 28px}
+.cc .badges{margin-bottom:6px}
+
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:22px;counter-reset:step}
+.step{counter-increment:step;position:relative;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:60px 28px 28px}
+.step::before{content:counter(step);position:absolute;top:18px;left:26px;font-size:34px;font-weight:800;color:transparent;-webkit-text-stroke:1.5px var(--green);font-family:'JetBrains Mono',monospace}
+.step h3{margin-bottom:8px}
+.step p{color:var(--muted)}
+
+.plan.pro{position:relative}
+.plan.pro::before{content:"Ən populyar";position:absolute;top:-13px;right:26px;background:var(--gold);color:#201800;font-size:12px;font-weight:700;padding:4px 13px;border-radius:20px}
+
+.site-footer{text-align:left;padding:60px 8% 28px;margin-top:40px}
+.foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px;margin-bottom:40px}
+.foot-grid h4{color:var(--text);font-size:14px;margin-bottom:14px}
+.foot-grid a{display:block;color:var(--muted);text-decoration:none;font-size:14px;padding:4px 0;transition:.2s}
+.foot-grid a:hover{color:var(--green)}
+.foot-grid .logo{display:inline-block;color:var(--text);margin-bottom:10px;font-size:20px}
+.foot-grid p{max-width:300px;font-size:14px}
+.copy{border-top:1px solid #1a2631;padding-top:22px;font-size:13px}
+@media (max-width:700px){.foot-grid{grid-template-columns:1fr}.stats-strip{margin:0 6%}}
+
+/* ===== Mərhələ 3: Laboratoriya ===== */
+.lab-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.lab-card{display:block;text-decoration:none;background:linear-gradient(160deg,var(--surface2),var(--surface));border:1px solid var(--line);border-radius:14px;padding:24px;transition:.3s}
+.lab-card:hover{transform:translateY(-5px);border-color:#2e6b52;box-shadow:0 18px 44px rgba(0,0,0,.45),0 0 28px rgba(53,232,154,.1)}
+.lab-card.solved{border-color:#245c46;background:linear-gradient(160deg,#0f2a22,var(--surface))}
+.lab-card h3{margin-bottom:6px}
+.lab-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.pts{font-family:'JetBrains Mono',monospace;color:var(--green);font-weight:600}
+.diff-easy{color:var(--green);border-color:#245c46}
+.diff-medium{color:#38bdf8;border-color:#1f4f66}
+.diff-hard{color:#ff7b7b;border-color:#6b2a2a}
+.flag-form{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.flag-form input{flex:1;min-width:240px;padding:15px 18px;background:#0a121a;border:1px solid var(--line);border-radius:10px;color:var(--green);font-family:'JetBrains Mono',monospace;font-size:15px}
+.flag-form input:focus{border-color:var(--green);outline:none;box-shadow:0 0 0 3px rgba(53,232,154,.12)}
+.flag-form .btn{margin:0}
+.msg-ok{background:#0f2a22;border:1px solid #245c46;color:var(--green);padding:14px 18px;border-radius:10px;margin-top:22px}
+.msg-bad{background:#2a1212;border:1px solid #6b2a2a;color:#ff9b9b;padding:14px 18px;border-radius:10px;margin-top:22px}
+.board{width:100%;border-collapse:collapse;background:var(--surface);border-radius:14px;overflow:hidden}
+.board th,.board td{padding:15px 18px;text-align:left;border-bottom:1px solid var(--line)}
+.board th{color:var(--muted);font-size:13px;font-weight:600}
+.board tr.me{background:rgba(53,232,154,.08)}
+.rank{font-family:'JetBrains Mono',monospace;color:var(--muted)}
+.rank-1{color:var(--gold);font-weight:700}
+.rank-2{color:#cfd8e0}
+.rank-3{color:#d9955c}
+.chips a{text-decoration:none}
+
+/* ===== Mərhələ 4: Bölmələr ===== */
+.acc-green{--acc:#35e89a;--acc-bg:rgba(53,232,154,.14)}
+.acc-cyan{--acc:#38bdf8;--acc-bg:rgba(56,189,248,.14)}
+.acc-gold{--acc:#f5c451;--acc-bg:rgba(245,196,81,.14)}
+.acc-violet{--acc:#a78bfa;--acc-bg:rgba(167,139,250,.16)}
+.acc-red{--acc:#ff7b7b;--acc-bg:rgba(255,123,123,.14)}
+.sec-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:26px}
+.sec-card{position:relative;display:block;overflow:hidden;text-decoration:none;min-height:250px;padding:34px;border:1px solid var(--line);border-radius:24px;transition:.35s;
+background:radial-gradient(420px 220px at 100% 0%,var(--acc-bg,rgba(53,232,154,.14)),transparent 70%),var(--surface)}
+.sec-card::after{content:attr(data-icon);position:absolute;right:-6px;bottom:-34px;font-size:150px;opacity:.1;transition:.35s}
+.sec-card:hover{transform:translateY(-8px);border-color:var(--acc,var(--green));box-shadow:0 24px 60px rgba(0,0,0,.5),0 0 40px var(--acc-bg)}
+.sec-card:hover::after{opacity:.22;transform:scale(1.08) rotate(-5deg)}
+.sec-icon{font-size:42px;margin-bottom:16px}
+.sec-icon.big{font-size:64px}
+.sec-card h3{font-size:25px;letter-spacing:-.02em;margin-bottom:8px}
+.sec-card p{color:var(--muted);max-width:88%}
+.sec-meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px;position:relative}
+.sec-meta span{font-size:12px;font-weight:600;padding:5px 13px;border-radius:20px;border:1px solid var(--line);color:var(--acc);background:var(--acc-bg)}
+.sec-grid.sub .sec-card{min-height:170px;padding:26px}
+.sec-grid.sub .sec-card h3{font-size:20px}
+.sec-block{margin-bottom:36px}
+.sub-chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.sub-chips a{text-decoration:none;padding:9px 18px;border:1px solid var(--line);border-radius:30px;background:var(--surface);color:var(--muted);font-size:14px;transition:.2s}
+.sub-chips a:hover{color:var(--acc);border-color:var(--acc);background:var(--acc-bg)}
+.sec-hero{padding:70px 8% 54px;border-bottom:1px solid var(--line);background:radial-gradient(650px 320px at 85% 0%,var(--acc-bg),transparent 70%)}
+.sec-hero h1{font-size:clamp(38px,5.2vw,62px);letter-spacing:-.035em;line-height:1.1;margin-bottom:12px}
+.sec-hero .sec-desc{max-width:640px;margin-top:14px;color:#cdd7e0}
+.crumb{font-size:14px;color:var(--muted);margin-bottom:22px}
+.crumb a{color:var(--acc);text-decoration:none}
+.pro-badge{display:inline-block;margin-left:6px;padding:2px 10px;border-radius:20px;font-size:11px;font-weight:700;letter-spacing:.02em;color:#201800;background:var(--gold);vertical-align:middle}

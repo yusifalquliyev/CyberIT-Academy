@@ -1,0 +1,52 @@
+{% load static %}<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}CyberIT Academy{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <header class="navbar">
+        <a href="{% url 'home' %}" class="logo">Cyber<span>IT</span> Academy</a>
+        <nav class="nav-links">
+            <a href="{% url 'home' %}">Ana səhifə</a>
+            <a href="{% url 'sections' %}">Bölmələr</a>
+            <a href="{% url 'courses' %}">Kurslar</a>
+            {% url 'labs' as labs_url %}{% if labs_url %}<a href="{{ labs_url }}">Laboratoriya</a>{% endif %}
+            <a href="{% url 'premium' %}">Premium</a>
+            {% if user.is_authenticated %}
+                <a href="{% url 'dashboard' %}" class="who">{{ user.username }}{% if IS_PREMIUM %} <span class="pro-badge">★ Premium</span>{% endif %}</a>
+                <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="linkbtn">Çıxış</button></form>
+            {% else %}
+                <a href="{% url 'login' %}">Giriş</a>
+                <a href="{% url 'register' %}" class="nav-cta">Qeydiyyat</a>
+            {% endif %}
+        </nav>
+    </header>
+    <main>{% block content %}{% endblock %}</main>
+    <footer class="site-footer">
+        <div class="foot-grid">
+            <div>
+                <a href="{% url 'home' %}" class="logo">Cyber<span>IT</span> Academy</a>
+                <p class="muted">Hamı üçün açıq IT və kibertəhlükəsizlik təhsili.</p>
+            </div>
+            <div>
+                <h4>Səhifələr</h4>
+                <a href="{% url 'courses' %}">Kurslar</a>
+                <a href="{% url 'premium' %}">Premium</a>
+            </div>
+            <div>
+                <h4>Hesab</h4>
+                {% if user.is_authenticated %}
+                    <a href="{% url 'dashboard' %}">Kabinet</a>
+                {% else %}
+                    <a href="{% url 'login' %}">Giriş</a>
+                    <a href="{% url 'register' %}">Qeydiyyat</a>
+                {% endif %}
+            </div>
+        </div>
+        <p class="copy">&copy; 2026 CyberIT Academy. Bütün hüquqlar qorunur.</p>
+    </footer>
+</body>
+</html>

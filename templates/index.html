@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+{% block content %}
+
+<section class="hero">
+    <div class="hero-content">
+        <span class="tag">Hamı üçün açıq IT təhsili</span>
+        <h1>Öyrən. Təcrübə et. <span>Gələcəyi qoru.</span></h1>
+        <p>Kibertəhlükəsizlik, proqramlaşdırma və şəbəkə üzrə praktiki dərslər. Əsas dərslər pulsuzdur, irəli səviyyə kurslar premium üzvlər üçündür.</p>
+        <a href="{% url 'courses' %}" class="btn">Kurslara bax</a>
+        <a href="{% url 'premium' %}" class="btn ghost">Premium nədir?</a>
+    </div>
+    <div class="terminal" aria-hidden="true">
+        <div class="t-bar"><i></i><i></i><i></i></div>
+<pre><span class="l" style="--i:1">$ nmap -sV academy.local</span>
+<span class="l" style="--i:2">PORT    STATE  SERVICE</span>
+<span class="l" style="--i:3">22/tcp  open   ssh</span>
+<span class="l" style="--i:4">80/tcp  open   http</span>
+<span class="l" style="--i:5">$ learn --path cybersecurity</span>
+<span class="l ok" style="--i:6">✔ hazırsan. Başla.</span></pre>
+    </div>
+</section>
+
+<section class="stats-strip">
+    <div><b>{{ n_courses }}</b><span>kurs</span></div>
+    <div><b>{{ n_lessons }}</b><span>dərs</span></div>
+    <div><b>{{ n_users }}</b><span>öyrənən</span></div>
+    <div><b>0 AZN</b><span>ilə başlayırsan</span></div>
+</section>
+
+<section class="section">
+    <h2>Bölmələr</h2>
+    <div class="sec-grid">
+        {% for t in tops %}
+        <div class="acc-{{ t.accent }}">
+            <a class="sec-card" href="{% url 'section' t.slug %}" data-icon="{{ t.icon }}">
+                <div class="sec-icon">{{ t.icon }}</div>
+                <h3>{{ t.title }}</h3>
+                <p>{{ t.tagline }}</p>
+                <div class="sec-meta"><span>{{ t.all_courses.count }} kurs</span><span>{{ t.children.count }} alt bölmə</span></div>
+            </a>
+        </div>
+        {% empty %}<p class="muted">Bölmələr tezliklə əlavə olunacaq.</p>{% endfor %}
+    </div>
+</section>
+
+<section class="section" id="kurslar">
+    <h2>Son kurslar</h2>
+    <div class="courses">
+        {% for c in courses %}
+            {% include 'courses/_card.html' with c=c %}
+        {% empty %}
+            <p class="muted">Hələ kurs yoxdur. Admin paneldən (/admin/) ilk kursu əlavə et.</p>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="section">
+    <h2>Necə işləyir?</h2>
+    <div class="steps">
+        <div class="step"><h3>Hesab yarat</h3><p>Bir neçə saniyəyə qeydiyyatdan keç. Pulsuz kurslara dərhal çıxış əldə et.</p></div>
+        <div class="step"><h3>Dərsləri keç</h3><p>Hər dərsi oxu, kodu özün yoxla və "Tamamladım" ilə irəliləyişini saxla.</p></div>
+        <div class="step"><h3>Premiuma yüksəl</h3><p>İstəsən, layihə əsaslı irəli səviyyə kurslara və tapşırıq həllərinə keç.</p></div>
+    </div>
+</section>
+
+<section class="section">
+    <h2>Niyə CyberIT Academy?</h2>
+    <div class="courses">
+        <div class="course-card"><div class="icon">🧪</div><h3>Praktiki dərslər</h3><p>Hər mövzu real kod və nümunələrlə izah olunur.</p></div>
+        <div class="course-card"><div class="icon">📈</div><h3>İrəliləyişini izlə</h3><p>Tamamladığın dərsləri və kurs irəliləyişini kabinetdə gör.</p></div>
+        <div class="course-card"><div class="icon">🔓</div><h3>Pulsuzla başla</h3><p>Əsas dərslər hamıya açıqdır. Premium istəyə bağlıdır.</p></div>
+    </div>
+</section>
+
+<section class="section narrow">
+    <h2>Tez-tez verilən suallar</h2>
+    <details><summary>Saytdan pulsuz istifadə edə bilərəm?</summary><p>Bəli. Pulsuz kursların bütün dərsləri qeydiyyatsız da açıqdır.</p></details>
+    <details><summary>Premium nə verir?</summary><p>Premium kurslara, layihə əsaslı dərslərə və tapşırıq həllərinə çıxış.</p></details>
+    <details><summary>Premium necə alınır?</summary><p>Premium səhifəsindəki əlaqə düyməsi ilə yaz, ödənişdən sonra hesabın aktivləşir.</p></details>
+</section>
+
+<section class="section">
+    <div class="cta-box">
+        <h2>Pulsuzla başla, istəyəndə yüksəl</h2>
+        <p>Premium ilə layihə əsaslı kurslara, tapşırıq həllərinə və sertifikata çıxış əldə edirsən.</p>
+        <a href="{% url 'register' %}" class="btn">İndi qeydiyyatdan keç</a>
+    </div>
+</section>
+
+{% endblock %}

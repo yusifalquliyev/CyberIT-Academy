@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Premium | CyberIT Academy{% endblock %}
+{% block content %}
+<section class="section">
+    <h2>Planlar</h2>
+    {% if is_premium %}<p class="notice">Premium hesabın aktivdir. Bütün kurslara çıxışın var. 🎉</p>{% endif %}
+    <div class="plans">
+        <div class="plan">
+            <h3>Pulsuz</h3>
+            <div class="price">0 AZN</div>
+            <ul>
+                <li>Bütün pulsuz kurslar</li>
+                <li>Başlanğıc səviyyə dərslər</li>
+                <li>Kod nümunələri</li>
+            </ul>
+            <a href="{% url 'register' %}" class="btn ghost">Qeydiyyatdan keç</a>
+        </div>
+        <div class="plan pro">
+            <h3>Premium</h3>
+            <div class="price">12 AZN <small>/ ay</small></div>
+            <ul>
+                <li>Bütün premium kurslar</li>
+                <li>Layihə əsaslı dərslər</li>
+                <li>Tapşırıq həlləri</li>
+                <li>Sertifikat</li>
+            </ul>
+            {# Aşağıdakı linkdə öz Telegram/WhatsApp ünvanını yaz #}
+            <a href="https://t.me/SENIN_ISTIFADECI_ADIN" class="btn">Premium al</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

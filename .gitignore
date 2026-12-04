@@ -1,0 +1,13 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.env
+db.sqlite3
+staticfiles/
+.idea/
+.vscode/
+cyberit_update.zip
+*.sqlite3
+*.log
+media/

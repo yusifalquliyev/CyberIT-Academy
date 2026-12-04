@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}{{ course.title }}{% endblock %}
+{% block content %}
+<section class="section narrow">
+    <div class="icon big">{{ course.icon }}</div>
+    <h2>{{ course.title }}</h2>
+    <p class="muted">{{ course.description }}</p>
+
+    {% if user.is_authenticated and lessons %}
+    <progress class="bar" value="{{ percent }}" max="100"></progress>
+    <p class="muted">{{ finished }} / {{ lessons|length }} dərs tamamlandı ({{ percent }}%)</p>
+    {% endif %}
+
+    {% if not allowed %}
+    <div class="lock-box">
+        <strong>Bu kurs premium üzvlər üçündür.</strong>
+        <p>Önizləmə dərslərini pulsuz aça bilərsən.</p>
+        <a href="{% url 'premium' %}" class="btn">Premium planlara bax</a>
+    </div>
+    {% endif %}
+
+    <ul class="lesson-list">
+        {% for l in lessons %}
+        <li>
+            <a href="{% url 'lesson' course.slug l.pk %}">
+                <span>{% if l.pk in done %}<span class="done-mark">✔</span> {% endif %}{{ forloop.counter }}. {{ l.title }}</span>
+                {% if course.is_premium and not allowed and not l.is_free_preview %}<span>🔒</span>
+                {% elif l.is_free_preview and course.is_premium %}<span class="badge free">Önizləmə</span>{% endif %}
+            </a>
+        </li>
+        {% empty %}<li class="muted">Dərslər tezliklə əlavə olunacaq.</li>{% endfor %}
+    </ul>
+</section>
+{% endblock %}

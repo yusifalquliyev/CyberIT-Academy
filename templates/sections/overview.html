@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Bölmələr | CyberIT Academy{% endblock %}
+{% block content %}
+<section class="section">
+    <h2>Bölmələr</h2>
+    {% for t in tops %}
+    <div class="acc-{{ t.accent }} sec-block">
+        <a class="sec-card" href="{% url 'section' t.slug %}" data-icon="{{ t.icon }}">
+            <div class="sec-icon">{{ t.icon }}</div>
+            <h3>{{ t.title }}</h3>
+            <p>{{ t.tagline }}</p>
+            <div class="sec-meta"><span>{{ t.all_courses.count }} kurs</span><span>{{ t.children.count }} alt bölmə</span></div>
+        </a>
+        <div class="sub-chips">
+            {% for c in t.children.all %}<a href="{% url 'section' c.slug %}">{{ c.icon }} {{ c.title }}</a>{% endfor %}
+        </div>
+    </div>
+    {% empty %}<p class="muted">Bölmələr hələ əlavə olunmayıb.</p>{% endfor %}
+</section>
+{% endblock %}

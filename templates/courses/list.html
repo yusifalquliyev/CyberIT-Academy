@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Kurslar{% endblock %}
+{% block content %}
+<section class="section">
+    <h2>Bütün kurslar</h2>
+    <form class="filters" method="get">
+        <input type="search" name="q" value="{{ q }}" placeholder="Kurs axtar...">
+        <select name="level">
+            <option value="">Bütün səviyyələr</option>
+            {% for k, v in levels %}<option value="{{ k }}" {% if level == k %}selected{% endif %}>{{ v }}</option>{% endfor %}
+        </select>
+        <select name="kind">
+            <option value="">Pulsuz və premium</option>
+            <option value="free" {% if kind == 'free' %}selected{% endif %}>Yalnız pulsuz</option>
+            <option value="premium" {% if kind == 'premium' %}selected{% endif %}>Yalnız premium</option>
+        </select>
+        <button class="btn" type="submit">Axtar</button>
+    </form>
+    <div class="courses">
+        {% for c in courses %}{% include 'courses/_card.html' with c=c %}
+        {% empty %}<p class="muted">Heç nə tapılmadı. Filtrləri dəyiş.</p>{% endfor %}
+    </div>
+</section>
+{% endblock %}

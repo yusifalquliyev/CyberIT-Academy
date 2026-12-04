@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}{{ lesson.title }}{% endblock %}
+{% block content %}
+<section class="section lesson-layout">
+    <aside class="lesson-side">
+        <a href="{% url 'course_detail' course.slug %}" class="muted">← {{ course.title }}</a>
+        <ul>
+            {% for l in lessons %}
+            <li class="{% if l.pk == lesson.pk %}active{% endif %}">
+                <a href="{% url 'lesson' course.slug l.pk %}">{% if l.pk in done %}✔ {% endif %}{{ forloop.counter }}. {{ l.title }}</a>
+            </li>
+            {% endfor %}
+        </ul>
+    </aside>
+    <article class="lesson-body">
+        <h2>{{ lesson.title }}</h2>
+        {% if allowed %}
+            {{ lesson.content|safe }}
+            <div class="lesson-nav">
+                {% if user.is_authenticated %}
+                <form method="post" action="{% url 'toggle_done' course.slug lesson.pk %}">{% csrf_token %}
+                    <button class="btn {% if is_done %}done{% endif %}" type="submit">{% if is_done %}✔ Tamamlandı{% else %}Tamamladım{% endif %}</button>
+                </form>
+                {% else %}
+                <a class="btn ghost" href="{% url 'login' %}">Giriş et, irəliləyişini saxla</a>
+                {% endif %}
+                {% if next %}<a class="btn ghost" href="{% url 'lesson' course.slug next.pk %}">Növbəti dərs →</a>{% endif %}
+            </div>
+        {% else %}
+            <div class="lock-box">
+                <strong>Bu dərs premium üzvlər üçündür 🔒</strong>
+                <p>{% if not user.is_authenticated %}Əvvəlcə giriş et, sonra premium al.{% else %}Premium alaraq bütün dərslərə çıxış əldə et.{% endif %}</p>
+                <a href="{% url 'premium' %}" class="btn">Premium planlara bax</a>
+            </div>
+        {% endif %}
+    </article>
+</section>
+{% endblock %}

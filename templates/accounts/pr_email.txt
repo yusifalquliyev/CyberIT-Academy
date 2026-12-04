@@ -1,0 +1,10 @@
+﻿Salam {{ user.get_username }},
+
+CyberIT Academy hesabın üçün parol bərpası istəyi aldıq.
+
+Yeni parol təyin etmək üçün bu linkə keç:
+{{ protocol }}://{{ domain }}{% url 'password_reset_confirm' uidb64=uid token=token %}
+
+Bu istəyi sən etməmisənsə, məktubu nəzərə alma.
+
+CyberIT Academy

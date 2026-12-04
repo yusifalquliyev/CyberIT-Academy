@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Laboratoriya{% endblock %}
+{% block content %}
+<section class="section">
+    <h2>Laboratoriya</h2>
+    <p class="muted" style="margin:-16px 0 28px">Tapşırığı həll et, gizli flag-i tap, xal qazan.
+        {% if user.is_authenticated %}Xalın: <b class="pts">{{ my_points }}</b>{% endif %}
+        <a href="{% url 'leaderboard' %}" style="color:var(--green)">Reytinqə bax →</a></p>
+    <div class="chips" style="margin-bottom:30px">
+        <a href="{% url 'labs' %}"><span>Hamısı</span></a>
+        {% for k, v in cats %}<a href="?cat={{ k }}"><span>{{ v }}</span></a>{% endfor %}
+    </div>
+    <div class="lab-grid">
+        {% for c in items %}
+        <a class="lab-card {% if c.pk in solved %}solved{% endif %}" href="{% url 'lab' c.slug %}">
+            <div class="lab-top">
+                <span class="badge diff-{{ c.difficulty }}">{{ c.get_difficulty_display }}</span>
+                <span class="pts">{{ c.points }} xal</span>
+            </div>
+            <h3>{% if c.pk in solved %}✔ {% endif %}{{ c.title }}</h3>
+            <p class="muted">{{ c.get_category_display }}{% if c.is_premium %} · ★ Premium{% endif %}</p>
+        </a>
+        {% empty %}<p class="muted">Hələ tapşırıq yoxdur.</p>{% endfor %}
+    </div>
+</section>
+{% endblock %}
